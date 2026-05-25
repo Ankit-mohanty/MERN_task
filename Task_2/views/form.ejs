@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>User Registration</title>
+</head>
+<body style="font-family: Arial; background-color: #f4f4f4;">
+
+    <h2 style="color: #333;">Register</h2>
+
+    <form action="/submit" method="POST" onsubmit="return validateForm()">
+
+        <label>Name:</label><br>
+        <input type="text" name="name" id="name" /><br><br>
+
+        <label>Email:</label><br>
+        <input type="text" name="email" id="email" /><br><br>
+
+        <label>Age:</label><br>
+        <input type="number" name="age" id="age" /><br><br>
+
+        <label>Password:</label><br>
+        <input type="password" name="password" id="password" /><br><br>
+
+        <p id="error" style="color: red;"></p>
+
+        <button type="submit">Submit</button>
+    </form>
+
+    <script>
+        function validateForm() {
+            const name = document.getElementById("name").value.trim();
+            const email = document.getElementById("email").value.trim();
+            const age = document.getElementById("age").value;
+            const password = document.getElementById("password").value;
+            const error = document.getElementById("error");
+
+            if (!name || !email || !age || !password) {
+                error.innerText = "All fields are required";
+                return false;
+            }
+
+            if (!email.includes("@")) {
+                error.innerText = "Invalid email format";
+                return false;
+            }
+
+            if (age < 18) {
+                error.innerText = "Age must be 18+";
+                return false;
+            }
+
+            if (password.length < 6) {
+                error.innerText = "Password must be at least 6 characters";
+                return false;
+            }
+
+            return true;
+        }
+    </script>
+
+</body>
+</html>

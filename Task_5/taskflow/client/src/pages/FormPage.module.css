@@ -1,0 +1,10 @@
+/* FormPage.module.css */
+.page { padding-top: calc(var(--nav-height) + 40px); padding-bottom: 60px; min-height: 100vh; }
+.inner { display: flex; justify-content: center; }
+.card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-xl); padding: 36px; width: 100%; max-width: 640px; }
+.header { margin-bottom: 28px; }
+.back { display: inline-flex; align-items: center; gap: 6px; font-size: 0.8375rem; color: var(--text-muted); margin-bottom: 16px; transition: color var(--transition); }
+.back:hover { color: var(--text-primary); }
+.title { font-size: 1.75rem; font-weight: 800; letter-spacing: -0.03em; margin-bottom: 6px; }
+.subtitle { color: var(--text-secondary); font-size: 0.9rem; }
+@media (max-width: 680px) { .card { padding: 24px 18px; } }

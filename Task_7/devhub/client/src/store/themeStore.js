@@ -1,0 +1,31 @@
+import { create } from 'zustand';
+import { persist } from 'zustand/middleware';
+
+const useThemeStore = create(
+  persist(
+    (set, get) => ({
+      theme: 'dark',
+
+      toggleTheme: () => {
+        const newTheme = get().theme === 'dark' ? 'light' : 'dark';
+        set({ theme: newTheme });
+        document.documentElement.classList.toggle('dark', newTheme === 'dark');
+      },
+
+      setTheme: (theme) => {
+        set({ theme });
+        document.documentElement.classList.toggle('dark', theme === 'dark');
+      },
+
+      initTheme: () => {
+        const theme = get().theme;
+        document.documentElement.classList.toggle('dark', theme === 'dark');
+      },
+    }),
+    {
+      name: 'devhub-theme',
+    }
+  )
+);
+
+export default useThemeStore;

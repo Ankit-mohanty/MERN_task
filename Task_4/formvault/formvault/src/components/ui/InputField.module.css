@@ -1,0 +1,129 @@
+/* src/components/ui/InputField.module.css */
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.label {
+  font-family: var(--font-display);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.required {
+  color: var(--accent);
+}
+
+.inputWrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.input {
+  width: 100%;
+  padding: 10px 14px;
+  background: var(--bg-input);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-md);
+  color: var(--text-primary);
+  font-size: 0.9375rem;
+  font-weight: 400;
+  line-height: 1.5;
+  transition: border-color var(--transition), box-shadow var(--transition), background var(--transition);
+  outline: none;
+}
+
+.input::placeholder {
+  color: var(--text-muted);
+}
+
+.input:focus {
+  border-color: var(--border-focus);
+  box-shadow: 0 0 0 3px rgba(26, 26, 46, 0.08);
+  background: var(--bg-card);
+}
+
+[data-theme="dark"] .input:focus {
+  box-shadow: 0 0 0 3px rgba(232, 69, 69, 0.15);
+}
+
+.input:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.withIconLeft  { padding-left: 40px; }
+.withIconRight { padding-right: 44px; }
+
+.iconLeft,
+.iconRight {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.iconLeft  { left: 12px; }
+.iconRight { right: 12px; pointer-events: auto; }
+
+/* Error state */
+.hasError .input {
+  border-color: var(--error);
+  background: var(--error-soft);
+}
+
+.hasError .input:focus {
+  box-shadow: 0 0 0 3px rgba(232, 69, 69, 0.12);
+}
+
+/* Success state */
+.hasSuccess .input {
+  border-color: var(--success);
+}
+
+.hasSuccess .input:focus {
+  box-shadow: 0 0 0 3px rgba(45, 158, 110, 0.12);
+}
+
+.errorMsg {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.8125rem;
+  color: var(--error);
+  font-weight: 500;
+  animation: slideDown 0.15s ease both;
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.hint {
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+}
+
+.counter {
+  text-align: right;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.counterMax {
+  color: var(--error);
+  font-weight: 600;
+}

@@ -1,0 +1,28 @@
+/* Modal.module.css */
+.overlay {
+  position: fixed; inset: 0; background: rgba(0,0,0,0.7); backdrop-filter: blur(4px);
+  display: flex; align-items: center; justify-content: center; z-index: 1000;
+  animation: fadeIn 0.15s ease both;
+}
+.modal {
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: var(--radius-xl); padding: 32px; max-width: 380px; width: 90%;
+  text-align: center; animation: scaleIn 0.2s cubic-bezier(0.34,1.4,0.64,1) both;
+}
+.iconWrap { width: 56px; height: 56px; background: var(--red-soft); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 16px; }
+.title { font-size: 1.125rem; font-weight: 700; margin-bottom: 8px; }
+.message { font-size: 0.9rem; color: var(--text-secondary); line-height: 1.55; margin-bottom: 24px; }
+.actions { display: flex; gap: 10px; }
+.cancelBtn {
+  flex: 1; padding: 10px; background: transparent; border: 1px solid var(--border);
+  border-radius: var(--radius-md); color: var(--text-secondary); font-size: 0.9rem; font-weight: 500;
+  transition: all var(--transition);
+}
+.cancelBtn:hover:not(:disabled) { background: var(--bg-surface); color: var(--text-primary); }
+.confirmBtn {
+  flex: 1; padding: 10px; background: var(--red); border: none;
+  border-radius: var(--radius-md); color: white; font-size: 0.9rem; font-weight: 600;
+  transition: all var(--transition);
+}
+.confirmBtn:hover:not(:disabled) { filter: brightness(1.1); }
+.confirmBtn:disabled, .cancelBtn:disabled { opacity: 0.5; cursor: not-allowed; }

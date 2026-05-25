@@ -1,0 +1,12 @@
+/* NotFound.module.css */
+.page { display: flex; align-items: center; justify-content: center; min-height: 100vh; padding: 40px 24px; }
+.content { text-align: center; max-width: 420px; animation: fadeUp 0.35s ease both; }
+.code { font-size: clamp(6rem, 18vw, 10rem); font-weight: 800; letter-spacing: -0.06em; line-height: 1; color: var(--border); margin-bottom: 16px; position: relative; }
+.code::after { content: '404'; position: absolute; inset: 0; color: var(--accent); opacity: 0.07; transform: translate(4px, 4px); }
+.title { font-size: 1.75rem; font-weight: 800; letter-spacing: -0.03em; margin-bottom: 10px; }
+.sub { color: var(--text-secondary); font-size: 0.9375rem; line-height: 1.6; margin-bottom: 32px; }
+.actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+.primary { padding: 10px 26px; background: var(--accent); color: #0d0f14; border-radius: var(--radius-md); font-weight: 700; font-size: 0.9375rem; transition: all var(--transition); }
+.primary:hover { background: var(--accent-hover); transform: translateY(-1px); }
+.secondary { padding: 10px 20px; background: transparent; border: 1px solid var(--border); color: var(--text-secondary); border-radius: var(--radius-md); font-size: 0.9375rem; font-weight: 500; transition: all var(--transition); }
+.secondary:hover { border-color: var(--text-primary); color: var(--text-primary); }

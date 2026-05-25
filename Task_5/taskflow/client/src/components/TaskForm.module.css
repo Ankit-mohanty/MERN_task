@@ -1,0 +1,40 @@
+/* TaskForm.module.css */
+.form { display: flex; flex-direction: column; gap: 20px; }
+.field { display: flex; flex-direction: column; gap: 6px; }
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.label { font-size: 0.8125rem; font-weight: 600; color: var(--text-secondary); letter-spacing: 0.04em; text-transform: uppercase; }
+.req { color: var(--accent); }
+.input, .textarea, .select {
+  padding: 10px 14px; background: var(--bg-input); border: 1px solid var(--border);
+  border-radius: var(--radius-md); color: var(--text-primary);
+  font-size: 0.9375rem; outline: none;
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+.input::placeholder, .textarea::placeholder { color: var(--text-muted); }
+.input:focus, .textarea:focus, .select:focus {
+  border-color: var(--border-focus);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+.inputErr { border-color: var(--red) !important; }
+.textarea { resize: vertical; min-height: 100px; }
+.select { cursor: pointer; appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg width='10' height='6' viewBox='0 0 10 6' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%234a506a' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 12px center; padding-right: 32px;
+}
+.select option { background: var(--bg-surface); }
+.err { font-size: 0.8rem; color: var(--red); font-weight: 500; }
+.hint { font-size: 0.75rem; color: var(--text-muted); }
+.submitBtn {
+  padding: 12px; background: var(--accent); color: #0d0f14;
+  border: none; border-radius: var(--radius-md); font-size: 1rem; font-weight: 700;
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  transition: all var(--transition); margin-top: 4px;
+}
+.submitBtn:hover:not(:disabled) { background: var(--accent-hover); transform: translateY(-1px); box-shadow: var(--shadow-glow); }
+.submitBtn:disabled { opacity: 0.5; cursor: not-allowed; }
+.btnSpinner {
+  width: 16px; height: 16px; border: 2px solid rgba(0,0,0,0.2);
+  border-top-color: #0d0f14; border-radius: 50%;
+  animation: spin 0.6s linear infinite;
+}
+@media (max-width: 600px) { .row { grid-template-columns: 1fr; } }

@@ -1,0 +1,83 @@
+/* src/pages/NotFound.module.css */
+
+.page {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  text-align: center;
+}
+
+.content {
+  max-width: 400px;
+  padding: 0 24px;
+  animation: pageIn 0.35s ease both;
+}
+
+.code {
+  font-family: var(--font-display);
+  font-size: clamp(5rem, 15vw, 9rem);
+  font-weight: 800;
+  color: var(--border);
+  line-height: 1;
+  letter-spacing: -0.06em;
+  margin-bottom: 16px;
+  position: relative;
+}
+
+.code::after {
+  content: '404';
+  position: absolute;
+  inset: 0;
+  color: var(--accent);
+  opacity: 0.06;
+  transform: translate(3px, 3px);
+}
+
+.title {
+  font-size: 1.75rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  margin-bottom: 10px;
+}
+
+.sub {
+  color: var(--text-secondary);
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  margin-bottom: 32px;
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.btnPrimary {
+  padding: 10px 24px;
+  background: var(--text-primary);
+  color: var(--bg-primary);
+  border-radius: var(--radius-md);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.9375rem;
+  transition: all var(--transition);
+}
+
+.btnPrimary:hover { background: var(--accent); }
+
+.btnSecondary {
+  padding: 10px 24px;
+  background: transparent;
+  color: var(--text-secondary);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-md);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.9375rem;
+  transition: all var(--transition);
+}
+
+.btnSecondary:hover { border-color: var(--text-primary); color: var(--text-primary); }
